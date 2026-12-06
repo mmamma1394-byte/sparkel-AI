@@ -1,30 +1,68 @@
-# انتشار Sparkle AI روی GitHub Pages
+# Sparkle AI — بسته کامل GitHub Pages + Supabase
 
-این بسته فقط فایل‌های فرانت‌اند استاتیک Sparkle AI را دارد. GitHub Pages فایل‌های HTML/CSS/JS را میزبانی می‌کند و `server.js` یا Node.js را اجرا نمی‌کند.
+این بسته شامل رابط وب Sparkle AI، سه مدل گفت‌وگو، رابط Sparkle Image و سورس هر دو تابع Supabase است.
 
-## پیش از انتشار
+## 1) فایل‌های وب
 
-1. فایل `config.js` را باز کنید.
-2. `publishableKey` را با Supabase Publishable key پروژه خود جایگزین کنید.
-3. `functionUrl` باید به تابع `sparkle-chat` پروژه Supabase شما اشاره کند.
-4. هرگز Gemini/Groq/OpenRouter API Key، Supabase Secret/Service Role key یا رمز دیتابیس را اینجا قرار ندهید.
+فایل‌های `index.html`، `app.js`، `style.css`، `config.js` و `.nojekyll` در ریشه مخزن GitHub Pages قرار می‌گیرند.
 
-## انتشار
+### تنظیم config.js
 
-1. فایل‌های این پوشه را در ریشه یک مخزن GitHub قرار دهید.
-2. مخزن را باز کنید و به **Settings → Pages** بروید.
-3. در **Build and deployment** گزینه **Deploy from a branch** را انتخاب کنید.
-4. شاخه `main` و پوشه `/(root)` را انتخاب و ذخیره کنید.
-5. پس از انتشار، آدرس GitHub Pages را باز کنید.
+فایل `config.js` از قبل آدرس دو تابع را دارد. مقدار `publishableKey` را با Supabase Publishable key پروژه خودت جایگزین کن:
 
-## اتصال Supabase
+- فقط کلید Publishable یا `sb_publishable_...` مجاز است.
+- هرگز `GROQ_API_KEY`، `OPENROUTER_API_KEY`، `GEMINI_API_KEY`، `CLOUDFLARE_API_TOKEN`، Secret key یا Service Role key را در این فایل ننویس.
 
-در تابع Edge Function با نام `sparkle-chat`، مقدار مجاز CORS باید شامل Origin سایت GitHub Pages شما باشد (فقط scheme + host، بدون مسیر مخزن). برای مثال اگر آدرس سایت `https://OWNER.github.io/REPO/` باشد، مقدار Origin برابر `https://OWNER.github.io` است. `http://localhost:3000` را نیز برای تست محلی نگه دارید.
+## 2) انتشار در GitHub Pages
 
-پس از تغییر CORS، تابع را دوباره Deploy کنید.
+1. محتویات ریشه این پوشه را در ریشه مخزن `sparkel-AI` آپلود کن.
+2. از Settings → Pages گزینه Deploy from a branch را انتخاب کن.
+3. Branch را `main` و Folder را `/(root)` بگذار و Save کن.
+4. آدرس سایت این پروژه: `https://mmamma1394-byte.github.io/sparkel-AI/`
 
-## امنیت
+## 3) توابع Supabase
 
-- فقط Supabase Publishable key می‌تواند در `config.js` باشد؛ این کلید عمومی است و باید دسترسی جداول با RLS محافظت شود.
-- کلیدهای Groq، OpenRouter و Gemini باید فقط در Supabase Edge Function Secrets بمانند.
-- `.env`، `server.js`، پوشه `node_modules` و کلیدهای خصوصی را در مخزن عمومی آپلود نکنید.
+سورس توابع نیز در بسته آمده است:
+
+- `supabase/functions/sparkle-chat/index.ts`
+- `supabase/functions/sparkle-image/index.ts`
+
+برای هر تابع، از داشبورد Supabase → Edge Functions → تابع موردنظر، کد `index.ts` را جایگزین و Deploy کن. این فایل‌ها در ZIP صرفاً سورس هستند؛ آپلودشان به GitHub به‌تنهایی تابع را Deploy نمی‌کند.
+
+### CORS
+
+هر دو تابع برای GitHub Pages از Origin زیر استفاده می‌کنند (بدون مسیر repository):
+
+`https://mmamma1394-byte.github.io`
+
+## 4) Supabase Secrets موردنیاز
+
+برای تابع گفت‌وگو:
+
+- `GROQ_API_KEY`
+- `OPENROUTER_API_KEY`
+- `GEMINI_API_KEY`
+
+برای تابع تصویر:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+این مقادیر را فقط در Supabase → Edge Functions → Secrets ذخیره کن. آن‌ها را در GitHub یا فایل‌های فرانت‌اند قرار نده.
+
+## 5) رفتار محدودیت مدل‌ها
+
+تابع گفت‌وگو خطاهای سهمیه روزانه و محدودیت کوتاه‌مدت را جداگانه تشخیص می‌دهد. در رابط وب:
+
+- برای محدودیت روزانه، کنار دکمه همان مدل برچسب «سرور پر شده است» نمایش داده می‌شود و بر اساس زمان بازنشانی اعلام‌شده از سوی تابع حذف می‌شود.
+- برای محدودیت سرعت/توکن، پیام زمان تلاش مجدد در گفت‌وگو نشان داده می‌شود و برچسب «سرور پر شده است» نمایش داده نمی‌شود.
+
+تشخیص نوع محدودیت وابسته به اطلاعاتی است که ارائه‌دهنده API در پاسخ خطا برمی‌گرداند؛ اگر ارائه‌دهنده جزئیات کافی ندهد، تشخیص قطعی ممکن نیست.
+
+## 6) Sparkle Image
+
+رابط تصویر به `sparkle-image` وصل شده و انتظار دارد پاسخ موفق تابع شامل فیلد `image` یا `dataURI` با Data URI تصویر باشد. تابع آماده‌شده از مدل FLUX.1 Schnell در Cloudflare Workers AI استفاده می‌کند.
+
+## امنیت و انتشار عمومی
+
+این نسخه یک نمونه اولیه است. کلید Publishable در مرورگر قابل مشاهده است و به‌تنهایی مجوز کاربر را اثبات نمی‌کند. قبل از استفاده عمومی، احراز هویت کاربران، محدودیت مصرف سمت سرور و محافظت در برابر سوءاستفاده را اضافه کن. CORS به‌تنهایی کنترل دسترسی یا سهمیه کاربر نیست.

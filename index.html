@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b18" />
+  <meta name="description" content="Sparkle AI؛ سه دستیار هوشمند برای فکر کردن، ساختن و کشف کردن." />
+  <title>Sparkle AI — فضای هوشمند تو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="ambient ambient-c" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="./" aria-label="Sparkle AI صفحه اصلی">
+          <span class="brand-symbol"><span>✦</span></span>
+          <span class="brand-copy"><strong>Sparkle<span>AI</span></strong><small>THINK BEYOND</small></span>
+        </a>
+        <button class="icon-button sidebar-close" id="sidebarCloseBtn" type="button" aria-label="بستن منو">×</button>
+      </div>
+
+      <button class="new-chat" id="newChatBtn" type="button">
+        <span class="new-chat-icon">＋</span>
+        <span>گفت‌وگوی تازه</span>
+        <kbd>⌘ K</kbd>
+      </button>
+
+      <div class="sidebar-label">مدل‌های هوشمند</div>
+      <nav class="model-nav" aria-label="انتخاب مدل">
+        <button class="model-nav-item" data-model="sparkle1" type="button" aria-pressed="false">
+          <span class="model-mini-icon groq-icon">1</span>
+          <span class="model-nav-copy"><strong>Sparkle 1</strong><small class="model-status" data-model-status="sparkle1" hidden>سرور پر شده است</small></span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="model-nav-item" data-model="sparkle2" type="button" aria-pressed="false">
+          <span class="model-mini-icon router-icon">2</span>
+          <span class="model-nav-copy"><strong>Sparkle 2</strong><small class="model-status" data-model-status="sparkle2" hidden>سرور پر شده است</small></span>
+          <span class="nav-check">✓</span>
+        </button>
+        <button class="model-nav-item" data-model="sparkle3" type="button" aria-pressed="false">
+          <span class="model-mini-icon gemini-icon">3</span>
+          <span class="model-nav-copy"><strong>Sparkle 3</strong><small class="model-status" data-model-status="sparkle3" hidden>سرور پر شده است</small></span>
+          <span class="nav-check">✓</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-label">فضای کاری</div>
+      <div class="workspace-item active"><span class="workspace-icon">◈</span> دستیار هوشمند <span class="workspace-tag">چت</span></div>
+
+      <div class="sidebar-promo">
+        <div class="promo-stars">✦ <span>✧</span> ·</div>
+        <strong>ایده‌های بزرگ از اینجا شروع می‌شن.</strong>
+        <p>مدل مناسب رو انتخاب کن و اولین جرقه رو بزن.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="online-indicator"></span>
+        <span>محیط گفت‌وگوی Sparkle</span>
+        <span class="version-tag">BETA</span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button mobile-menu" id="mobileMenuBtn" type="button" aria-label="باز کردن منو">☰</button>
+          <div class="breadcrumb"><span>فضای کاری</span><i>/</i><strong>گفت‌وگوی هوشمند</strong></div>
+        </div>
+        <div class="topbar-end">
+          <button class="image-studio-button" id="openImageStudioBtn" type="button"><span aria-hidden="true">✧</span> ساخت تصویر</button>
+          <div class="secure-pill"><span class="secure-dot"></span> اتصال امن</div>
+          <button class="profile-chip" type="button" aria-label="Sparkle AI"><span class="profile-avatar">S</span><span>Sparkle AI</span></button>
+        </div>
+      </header>
+
+      <section class="model-bar" aria-label="مدل فعال">
+        <div class="model-bar-heading">
+          <span class="model-bar-kicker">انتخاب هوش مصنوعی</span>
+          <span class="model-bar-caption">هر زمان خواستی مدل گفت‌وگو رو عوض کن</span>
+        </div>
+        <div class="model-switcher" role="group" aria-label="انتخاب یکی از سه مدل اسپارکل">
+          <button class="model-choice" data-model="sparkle1" type="button" aria-pressed="false">
+            <span class="choice-logo groq-icon">1</span>
+            <span class="choice-text"><strong>Sparkle 1</strong><small class="model-status" data-model-status="sparkle1" hidden>سرور پر شده است</small></span>
+            <span class="choice-selected">✓</span>
+          </button>
+          <button class="model-choice" data-model="sparkle2" type="button" aria-pressed="false">
+            <span class="choice-logo router-icon">2</span>
+            <span class="choice-text"><strong>Sparkle 2</strong><small class="model-status" data-model-status="sparkle2" hidden>سرور پر شده است</small></span>
+            <span class="choice-selected">✓</span>
+          </button>
+          <button class="model-choice" data-model="sparkle3" type="button" aria-pressed="true">
+            <span class="choice-logo gemini-icon">3</span>
+            <span class="choice-text"><strong>Sparkle 3</strong><small class="model-status" data-model-status="sparkle3" hidden>سرور پر شده است</small></span>
+            <span class="choice-selected">✓</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-core"><span>✦</span></div>
+            <i class="spark spark-one">✧</i><i class="spark spark-two">·</i><i class="spark spark-three">✦</i>
+          </div>
+          <div class="eyebrow"><span></span> سه مدل هوشمند، یک تجربه درخشان</div>
+          <h1>سلام، به <em>Sparkle AI</em> خوش اومدی</h1>
+          <p class="welcome-copy">فکرت رو آزاد کن؛ از یک سؤال ساده تا ساختن یک ایده بزرگ، کنارتیم.</p>
+
+          <div class="welcome-model-note"><span class="note-pulse"></span><span>مدل فعال:</span><strong id="welcomeModelName">Sparkle 3</strong></div>
+
+          <div class="suggestions-title"><span>از اینجا شروع کن</span><i></i></div>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="برای یادگیری برنامه‌نویسی از صفر یک مسیر مرحله‌به‌مرحله طراحی کن."><span class="suggestion-icon code-icon">⌘</span><span><b>یادگیری برنامه‌نویسی</b><small>یک مسیر یادگیری بساز</small></span><i>↗</i></button>
+            <button class="suggestion" data-prompt="سه ایده خلاقانه و قابل اجرا برای ساخت یک وب‌سایت جدید پیشنهاد بده."><span class="suggestion-icon idea-icon">✧</span><span><b>ایده‌پردازی خلاق</b><small>از فکر به اجرا برس</small></span><i>↗</i></button>
+            <button class="suggestion" data-prompt="هوش مصنوعی را ساده و با مثال‌های روزمره توضیح بده."><span class="suggestion-icon learn-icon">◉</span><span><b>کشف دنیای هوش مصنوعی</b><small>مفاهیم سخت را ساده کن</small></span><i>↗</i></button>
+            <button class="suggestion" data-prompt="برای امروز یک برنامه واقع‌بینانه و منظم با زمان استراحت طراحی کن."><span class="suggestion-icon plan-icon">▦</span><span><b>برنامه‌ریزی هوشمند</b><small>روزت رو مرتب کن</small></span><i>↗</i></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <div class="composer-topline"><span class="composer-model-dot" id="composerModelDot"></span><span id="composerModelLabel">در حال گفتگو با Sparkle 3</span><span class="composer-separator">·</span><span class="composer-hint">Enter برای ارسال</span></div>
+          <textarea id="messageInput" rows="1" maxlength="8000" placeholder="هر چیزی که توی ذهنته اینجا بنویس..." aria-label="متن پیام"></textarea>
+          <div class="composer-bottom">
+            <span class="composer-footnote"><span>✦</span> با کنجکاوی بپرس؛ با خلاقیت بساز.</span>
+            <div class="composer-actions"><span class="shift-hint">Shift + Enter برای خط جدید</span><button class="send-btn" id="sendBtn" type="submit" aria-label="ارسال پیام"><span>➤</span></button></div>
+          </div>
+        </form>
+        <p class="disclaimer">پاسخ‌های هوش مصنوعی ممکن است خطا داشته باشند؛ اطلاعات مهم را بررسی کن.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <section class="image-studio-modal" id="imageStudioModal" hidden role="dialog" aria-modal="true" aria-labelledby="imageStudioTitle">
+    <div class="image-studio-card">
+      <div class="image-studio-head">
+        <div><span class="image-studio-kicker">SPARKLE CREATIVE</span><h2 id="imageStudioTitle">Sparkle Image</h2><p>ایده‌ات را توصیف کن تا به تصویر تبدیلش کنیم.</p></div>
+        <button class="image-studio-close" id="closeImageStudioBtn" type="button" aria-label="بستن">×</button>
+      </div>
+      <label class="image-prompt-label" for="imagePromptInput">توضیح تصویر</label>
+      <textarea id="imagePromptInput" class="image-prompt-input" rows="4" maxlength="2048" placeholder="مثلاً: یک شهر آینده‌نگر در شب، با نورهای بنفش و آبی، سبک سینمایی و جزئیات بالا..."></textarea>
+      <div class="image-studio-actions"><span>حداکثر ۲۰۴۸ نویسه</span><button class="image-generate-button" id="generateImageBtn" type="button">ساخت تصویر <span>✦</span></button></div>
+      <p class="image-status" id="imageStatus" hidden></p>
+      <div class="image-result" id="imageResult" hidden><img id="generatedImage" alt="تصویر ساخته‌شده با Sparkle Image"/><a id="downloadGeneratedImageBtn" class="image-download-button" hidden>دانلود تصویر ↓</a></div>
+      <p class="image-studio-footnote">تولید تصویر ممکن است کمی زمان ببرد و به سهمیه روزانه سرویس وابسته است.</p>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
