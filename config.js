@@ -2,5 +2,5 @@
 window.SPARKLE_CONFIG = Object.freeze({
   functionUrl: 'https://uiahlpujyfqmuhkcrorp.supabase.co/functions/v1/sparkle-chat',
   imageFunctionUrl: 'https://uiahlpujyfqmuhkcrorp.supabase.co/functions/v1/sparkle-image',
-  publishableKey: 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE'
+  publishableKey: 'sb_publishable_SujgJDcLUFc9v4Iks3mo7A_AnXG3QFN'
 });
